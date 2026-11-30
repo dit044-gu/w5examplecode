@@ -32,8 +32,10 @@ public class AttackGame extends JPanel implements KeyListener {
         super.paintComponent(g);
         for (int i = 0; i < BOARD_SIZE; i++) {
             for (int j = 0; j < BOARD_SIZE; j++) {
-                if(model.getPlayerx() == i && model.getPlayery() == j)
-                    g.setColor(Color.GREEN);
+                if(model.getPlayerx() == i && model.getPlayery() == j) {
+                    int shade = (int)(model.getHitPoints()*51);
+                    g.setColor(new Color(0,shade,0));
+                }
                 else if(model.hasEnemy(i,j))
                     g.setColor(Color.RED);
                 else
@@ -79,9 +81,17 @@ public class AttackGame extends JPanel implements KeyListener {
         JFrame frame = new JFrame("Attack!!!!");
         AttackGame attack = new AttackGame();
         frame.add(attack);
+
+//        JButton myButton = new JButton("Dangerous button don't click");
+//        frame.add(myButton,BorderLayout.SOUTH);
+
+//        myButton.addActionListener(e -> IO.println("NOOOO!!!!!" + e)); // also observer pattern, with the button as observable
+
         frame.pack();
-        frame.addKeyListener(attack);
+        frame.addKeyListener(attack); // observer pattern: the keylistener we defined
+          // subscribes to keyboard events in the window (aka frame)
         frame.setVisible(true);
         frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+
     }
 }

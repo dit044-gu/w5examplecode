@@ -19,11 +19,13 @@ import java.util.Random;
 
 public class AttackModel {
     private Random random;
-    boolean[][] board;
-    int playerx;
-    int playery;
+    private boolean[][] board;
+    private int playerx;
+    private int playery;
+    private int hitPoints;
 
     public AttackModel(int boardSize) {
+        hitPoints = 5;
         random = new Random();
         board = new boolean[boardSize][boardSize];
         for (int i = 0; i < boardSize; i++) {
@@ -43,6 +45,10 @@ public class AttackModel {
         return playery;
     }
 
+    public int getHitPoints() {
+        return hitPoints;
+    }
+
     public int getBoardSize() {
         return board.length;
     }
@@ -57,12 +63,23 @@ public class AttackModel {
         return board[x][y];
     }
 
+    private boolean winFight() {
+        return random.nextBoolean();
+    }
+
     private void move(int dx, int dy) {
-        if(!inBounds(playerx + dx, playery + dy)) return;
+        if(!inBounds(playerx + dx, playery + dy) || hitPoints == 0) return;
+        if(hasEnemy(playerx + dx, playery + dy)) {
+            if(!winFight()) {
+                hitPoints--;
+                return;
+            }
+            board[playerx+dx][playery+dy] = false;
+        }
         playerx += dx;
         playery += dy;
-        if(hasEnemy(playerx, playery))
-            board[playerx][playery] = false;
+
+
     }
 
     public void up() {
